@@ -1,0 +1,1 @@
+{"type":"module","name":"ledger-board","version":"1.0.0","license":"MIT","scripts":{"test":"node --test tests/ledger.test.js"}}

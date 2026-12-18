@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ledger Board</title>
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+  <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><b>Ledger Board</b></div>
+  <div class="month" role="group" aria-label="Month">
+    <button id="prev" class="btn ghost" type="button" aria-label="Previous month">&lsaquo;</button>
+    <output id="monthLabel"></output>
+    <button id="next" class="btn ghost" type="button" aria-label="Next month">&rsaquo;</button>
+  </div>
+  <div class="row">
+    <button id="add" class="btn primary" type="button">+ New entry</button>
+    <button id="theme" class="btn ghost" type="button" aria-label="Toggle light and dark">&#9680;</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards" aria-label="Month summary">
+    <div class="card"><span>Income</span><b id="sumIn"></b></div>
+    <div class="card"><span>Expenses</span><b id="sumOut"></b></div>
+    <div class="card"><span>Net</span><b id="sumNet"></b></div>
+    <div class="card"><span>Total balance</span><b id="sumBal"></b></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel wide">
+      <div class="bar"><h2>Entries <small id="count"></small></h2>
+        <div class="row"><button id="csv" class="btn" type="button">Export CSV</button></div>
+      </div>
+      <form id="filters" class="filters" autocomplete="off">
+        <input name="text" type="search" placeholder="Search" aria-label="Search">
+        <select name="type" aria-label="Type"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfer</option></select>
+        <select name="account" aria-label="Account"></select>
+        <select name="category" aria-label="Category"></select>
+        <label class="chk"><input name="all" type="checkbox"> All months</label>
+        <button class="btn ghost" type="reset">Clear</button>
+      </form>
+      <div class="tablewrap"><table id="table">
+        <thead><tr>
+          <th><button data-sort="date" type="button">Date</button></th>
+          <th><button data-sort="desc" type="button">Description</button></th>
+          <th>Category</th><th>Account</th>
+          <th class="num"><button data-sort="amountCents" type="button">Amount</button></th><th></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p id="empty" class="hint" hidden>No entries match.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Budget <small>this month</small></h2>
+      <div id="budgets"></div>
+      <button id="editBudgets" class="btn ghost" type="button">Edit budgets</button>
+    </section>
+
+    <section class="panel">
+      <h2>Accounts</h2>
+      <ul id="accounts" class="plain"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Spending by category</h2>
+      <div id="catChart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Last 6 months</h2>
+      <div id="monthChart"></div>
+      <p class="legend"><i class="k in"></i>Income <i class="k out"></i>Expenses</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Data stays in this browser.</span>
+  <button id="reset" class="btn ghost" type="button">Reset to example data</button>
+</footer>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" autocomplete="off">
+    <h2 id="dlgTitle">New entry</h2>
+    <div class="seg" role="radiogroup" aria-label="Type">
+      <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+      <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      <label><input type="radio" name="type" value="transfer"><span>Transfer</span></label>
+    </div>
+    <label>Date<input name="date" type="date" required></label>
+    <label>Amount<input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+    <label>Description<input name="desc" maxlength="80" required></label>
+    <label id="catWrap">Category<select name="category"></select></label>
+    <label>Account<select name="account"></select></label>
+    <label id="toWrap">To account<select name="to"></select></label>
+    <label>Note<input name="note" maxlength="120"></label>
+    <p id="err" class="err" role="alert"></p>
+    <div class="row end">
+      <button id="del" class="btn danger" type="button" hidden>Delete</button>
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button id="save" class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bdlg">
+  <form id="bform" method="dialog">
+    <h2>Monthly budgets</h2>
+    <p class="hint">Leave empty for no limit.</p>
+    <div id="bfields"></div>
+    <div class="row end">
+      <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>
